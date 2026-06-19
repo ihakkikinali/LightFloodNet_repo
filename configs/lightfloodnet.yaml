@@ -1,0 +1,45 @@
+project:
+  name: LightFloodNet
+  task: Sentinel-1 SAR flood extent segmentation
+
+data:
+  root: data/Sen1Floods11
+  train_csv: data/Sen1Floods11/flood_handlabeled_data_train.csv
+  val_csv: data/Sen1Floods11/flood_handlabeled_data_val.csv
+  test_csv: data/Sen1Floods11/flood_handlabeled_data_test.csv
+
+preprocessing:
+  clip_min_db: -30.0
+  clip_max_db: 0.0
+  ratio_max: 4.0
+
+model:
+  in_channels: 3
+  num_classes: 2
+  cbam_reduction: 16
+  cbam_spatial_kernel: 7
+
+training:
+  seed: 42
+  epochs: 100
+  batch_size: 8
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  early_stopping_patience: 20
+  optimizer: AdamW
+  scheduler: CosineAnnealingLR
+  mixed_precision: true
+  focal_gamma: 2.0
+  focal_weight: 0.5
+  tversky_weight: 0.5
+  tversky_alpha: 0.3
+  tversky_beta: 0.7
+
+inference:
+  threshold: 0.5
+  tta: true
+  transforms:
+    - identity
+    - horizontal_flip
+    - vertical_flip
+    - rotate_90

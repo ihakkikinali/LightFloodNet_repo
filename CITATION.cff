@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "LightFloodNet: A Lightweight CBAM-Guided Deep Learning Architecture with Depthwise Separable Convolutions for SAR-Based Flood Extent Mapping"
+message: "If you use this code or model weights, please cite the associated LightFloodNet article."
+type: software
+authors:
+  - family-names: "Kınalıoğlu"
+    given-names: "İsmail Hakkı"
+year: 2026
+repository-code: "https://github.com/your-username/LightFloodNet"
+license: MIT
